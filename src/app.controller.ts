@@ -1,15 +1,18 @@
-import { Controller, Get, Render } from '@nestjs/common';
+import { Controller, Get, Render, Patch, Param, Body } from '@nestjs/common';
 import { AppService } from './app.service.js';
+import { dogBreedDTO } from './dtos/dogBreed.dto.js'
 
 @Controller()
 export class AppController {
   constructor(private readonly appService: AppService) {}
-
+  
   @Get()
-  @Render('index')
-  getHello() {
-    return {
-      title: 'My First NestJS App'
-    }
+  findAll() {
+    return this.appService.returnAll();
+  }
+
+  @Patch(':id')
+  update(@Param('id') id: string, @Body() updataDogDto: dogBreedDTO) {
+    return this.appService;
   }
 }
